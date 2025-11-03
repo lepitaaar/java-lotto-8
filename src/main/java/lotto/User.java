@@ -11,6 +11,7 @@ public class User {
 
     public User(int initMoney) {
         this.money = new Money(initMoney);
+        this.buyLottoReceipt(this.money.getLottoBuyAvailableAmount());
     }
 
     private void buyLottoReceipt(int amount) {
@@ -18,5 +19,9 @@ public class User {
             List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
             boughtLotto.add(new Lotto(randomNumbers));
         }
+    }
+
+    public List<Lotto> getBoughtLotto() {
+        return this.boughtLotto;
     }
 }
