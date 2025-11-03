@@ -5,6 +5,8 @@ import java.util.Objects;
 public class LottoNumber {
     private final LottoNumberType type;
     private final Integer number;
+    private final static int MIN_RANGE_NUMBER = 1;
+    private final static int MAX_RANGE_NUMBER = 45;
 
     public LottoNumber(Integer number) {
         validateNumberRange(number);
@@ -19,7 +21,7 @@ public class LottoNumber {
     }
 
     private void validateNumberRange(int number) {
-        if (number < 1 || number > 45) {
+        if (number < MIN_RANGE_NUMBER || number > MAX_RANGE_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
