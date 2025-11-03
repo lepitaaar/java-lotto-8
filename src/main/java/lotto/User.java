@@ -6,7 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class User {
-    List<Lotto> boughtLotto = new ArrayList<>();
+    private final List<Lotto> boughtLotto = new ArrayList<>();
+    private final Money money;
+
+    public User(int initMoney) {
+        this.money = new Money(initMoney);
+    }
 
     private void buyLottoReceipt(int amount) {
         for (int i = 0; i < amount; i++) {
