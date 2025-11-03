@@ -6,6 +6,9 @@ public class Money {
     static int DIVIDE_STANDARD = 1_000;
 
     public Money(int initMoney) {
+        if (initMoney % DIVIDE_STANDARD != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+        }
         this.initMoney = initMoney;
         this.currentMoney = initMoney;
     }
