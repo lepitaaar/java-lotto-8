@@ -21,4 +21,9 @@ public class Money {
     public Integer getMoney() {
         return currentMoney;
     }
+
+    public Double getRateOfReturn() {
+        double roi = (double) (currentMoney - initMoney) / initMoney * 100;
+        return Math.round(roi * 100) / 100.0;
+    }
 }
