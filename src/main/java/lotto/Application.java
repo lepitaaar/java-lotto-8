@@ -27,7 +27,7 @@ public class Application {
         }
 
         Money userMoney = user.getMoney();
-        userMoney.addMoney(new Money(totalWinnings - userMoney.getMoney()));
+        userMoney.addMoney(new Money(totalWinnings));
 
         double roi = userMoney.getRateOfReturn();
 
@@ -39,7 +39,7 @@ public class Application {
             try {
                 return new Money(InputView.readPurchaseAmount());
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
     }
@@ -49,7 +49,7 @@ public class Application {
             try {
                 return new Lotto(InputView.readWinningNumbers());
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
     }
