@@ -6,11 +6,16 @@ public class Money {
     static long DIVIDE_STANDARD = 1_000L;
 
     public Money(long initMoney) {
+        validatePositiveInteger(initMoney);
         if (initMoney % DIVIDE_STANDARD != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
         this.initMoney = initMoney;
         this.currentMoney = initMoney;
+    }
+
+    private void validatePositiveInteger(long initMoney) {
+        if (initMoney <= 0) throw new IllegalArgumentException("[ERROR] 돈은 0이하가 될 수 없습니다.");
     }
 
     public int getLottoBuyAvailableAmount() {
