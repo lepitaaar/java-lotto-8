@@ -22,12 +22,6 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("로또 번호는 1~45 사이의 수다.")
-    @Test
-    void validateNumberRange() {
-        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 99)))
-                .isNotInstanceOf(IllegalArgumentException.class);
-    }
 
     @DisplayName("겹치는 숫자를 구할 수 있다.")
     @Test

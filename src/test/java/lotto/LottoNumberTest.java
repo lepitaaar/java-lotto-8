@@ -3,7 +3,8 @@ package lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class LottoNumberTest {
 
@@ -15,6 +16,13 @@ class LottoNumberTest {
         LottoNumber number3 = new LottoNumber(LottoNumberType.BONUS_NUMBER, 1);
         assertEquals(number1, number2);
         assertEquals(number1, number3);
+    }
+
+    @DisplayName("숫자는 1~45까지 숫자를 가질 수 있다.")
+    @Test
+    void validateNumberRange() {
+        assertThatThrownBy(() -> new LottoNumber(99))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
 }
