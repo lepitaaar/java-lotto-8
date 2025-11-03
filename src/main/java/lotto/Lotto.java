@@ -1,13 +1,17 @@
 package lotto;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<LottoNumber> numbers;
 
-    public Lotto(List<LottoNumber> numbers) {
-        validate(numbers);
-        this.numbers = numbers;
+    public Lotto(List<Integer> numbers) {
+        List<LottoNumber> mapNumbers = numbers.stream().map(LottoNumber::new).toList();
+        validate(mapNumbers);
+        this.numbers = mapNumbers;
     }
 
     private void validate(List<LottoNumber> numbers) {
@@ -28,5 +32,24 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<LottoNumber> getNumbers() {
+        return this.numbers;
+    }
+
+    public int getSameOrdinaryLottoNumberCount(List<LottoNumber> lottoNumbers) {
+        List<Integer> numbers = this.numbers.stream()
+                .map(LottoNumber::getNumber)
+                .toList();
+
+        long sameCount = lottoNumbers.stream()
+                .map(LottoNumber::getNumber)
+                .filter(numbers::contains)
+                .count();
+
+        return (int) sameCount;
+    }
+
+    public void getSameBonusLottoNumber(List<LottoNumber> lottoNumbers) {
+
+    }
 }

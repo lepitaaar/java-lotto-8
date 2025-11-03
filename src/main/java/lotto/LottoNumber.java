@@ -2,7 +2,7 @@ package lotto;
 
 import java.util.Objects;
 
-public class LottoNumber extends Number{
+public class LottoNumber extends Number {
     private final LottoNumberType type;
     private final Integer number;
 
@@ -14,6 +14,10 @@ public class LottoNumber extends Number{
     public LottoNumber(LottoNumberType type, Integer number) {
         this.type = type;
         this.number = number;
+    }
+
+    public Integer getNumber() {
+        return number;
     }
 
     @Override

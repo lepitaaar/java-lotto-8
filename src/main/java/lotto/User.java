@@ -16,10 +16,7 @@ public class User {
 
     private void buyLottoReceipt(int amount) {
         for (int i = 0; i < amount; i++) {
-            List<LottoNumber> randomNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6)
-                    .stream()
-                    .map(LottoNumber::new)
-                    .toList();
+            List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
             boughtLotto.add(new Lotto(randomNumbers));
         }
     }
