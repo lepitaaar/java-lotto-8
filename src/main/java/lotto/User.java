@@ -9,7 +9,7 @@ public class User {
     private final List<Lotto> boughtLotto = new ArrayList<>();
     private final Money money;
 
-    public User(int initMoney) {
+    public User(long initMoney) {
         this.money = new Money(initMoney);
         this.buyLottoReceipt(this.money.getLottoBuyAvailableAmount());
     }
@@ -23,5 +23,9 @@ public class User {
 
     public List<Lotto> getBoughtLotto() {
         return this.boughtLotto;
+    }
+
+    public Money getMoney() {
+        return money;
     }
 }
