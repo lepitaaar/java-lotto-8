@@ -26,7 +26,7 @@ public class Lotto {
     }
 
     private void validateDuplicationNumbers(List<LottoNumber> numbers) {
-        List<LottoNumber> uniqueNumbers = numbers.stream().distinct().toList();
+        Set<Integer> uniqueNumbers = numbers.stream().map(LottoNumber::getNumber).collect(Collectors.toSet());
         if (uniqueNumbers.size() != numbers.size()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
