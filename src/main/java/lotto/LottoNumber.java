@@ -20,6 +20,10 @@ public class LottoNumber extends Number {
         return number;
     }
 
+    public LottoNumberType getType() {
+        return type;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

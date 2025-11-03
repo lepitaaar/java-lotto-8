@@ -1,15 +1,13 @@
 package lotto;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<LottoNumber> numbers;
 
     public Lotto(List<Integer> numbers) {
-        List<LottoNumber> mapNumbers = numbers.stream().map(LottoNumber::new).toList();
+        List<LottoNumber> mapNumbers = new ArrayList<>(numbers.stream().map(LottoNumber::new).toList());
         validate(mapNumbers);
         this.numbers = mapNumbers;
     }
@@ -26,14 +24,28 @@ public class Lotto {
     }
 
     private void validateDuplicationNumbers(List<LottoNumber> numbers) {
-        Set<Integer> uniqueNumbers = numbers.stream().map(LottoNumber::getNumber).collect(Collectors.toSet());
-        if (uniqueNumbers.size() != numbers.size()) {
+        List<LottoNumber> combined = new ArrayList<>(numbers);
+
+        if (this.numbers != null) {
+            combined.addAll(this.numbers);
+        }
+
+        long distinctCount = combined.stream()
+                .map(LottoNumber::getNumber)
+                .distinct()
+                .count();
+
+        if (distinctCount != combined.size()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
-
     public List<LottoNumber> getNumbers() {
         return this.numbers;
+    }
+
+    public void addLottoNumber(LottoNumber lottoNumber) {
+        validateDuplicationNumbers(new ArrayList<>(List.of(lottoNumber)));
+        numbers.add(lottoNumber);
     }
 
     public int getSameOrdinaryLottoNumberCount(List<LottoNumber> lottoNumbers) {
@@ -49,7 +61,18 @@ public class Lotto {
         return (int) sameCount;
     }
 
-    public void getSameBonusLottoNumber(List<LottoNumber> lottoNumbers) {
+    public int getSameBonusLottoNumberCount(List<LottoNumber> lottoNumbers) {
+        List<Integer> numbers = this.numbers.stream()
+                .filter(lottoNumber -> lottoNumber.getType() == LottoNumberType.BONUS_NUMBER)
+                .map(LottoNumber::getNumber)
+                .toList();
 
+        long sameCount = lottoNumbers.stream()
+                .filter(lottoNumber -> lottoNumber.getType() == LottoNumberType.BONUS_NUMBER)
+                .map(LottoNumber::getNumber)
+                .filter(numbers::contains)
+                .count();
+
+        return (int) sameCount;
     }
 }
