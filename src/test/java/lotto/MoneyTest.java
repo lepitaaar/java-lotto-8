@@ -1,11 +1,13 @@
 package lotto;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MoneyTest {
     @ParameterizedTest
@@ -21,6 +23,14 @@ class MoneyTest {
     void 돈은_천원으로_나누어_떨어진다() {
         assertThatThrownBy(() -> new Money(1540))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("수익률을 계산한다.")
+    void calculate_rate_of_return() {
+        Money money = new Money(8_000);
+        money.addMoney(new Money(5_000));
+        assertEquals(62.5, money.getRateOfReturn());
     }
 
 }
