@@ -2,7 +2,7 @@ package lotto;
 
 import java.util.Objects;
 
-public class LottoNumber extends Number {
+public class LottoNumber {
     private final LottoNumberType type;
     private final Integer number;
 
@@ -37,26 +37,6 @@ public class LottoNumber extends Number {
         if (this == obj) return true;
         if (!(obj instanceof LottoNumber lottoNumber)) return false;
         return Objects.equals(this.number, lottoNumber.number);
-    }
-
-    @Override
-    public int intValue() {
-        return this.number;
-    }
-
-    @Override
-    public long longValue() {
-        return this.number;
-    }
-
-    @Override
-    public float floatValue() {
-        return this.number;
-    }
-
-    @Override
-    public double doubleValue() {
-        return this.number;
     }
 
     @Override
